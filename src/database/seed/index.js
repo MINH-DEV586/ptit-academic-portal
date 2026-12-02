@@ -1,11 +1,11 @@
 const { getDb, transaction } = require('..');
 
-const faculties = require('./data/faculties');
-const majors = require('./data/majors');
-const classes = require('./data/classes');
-const students = require('./data/students');
-const courses = require('./data/courses');
-const grades = require('./data/grades');
+const faculties = require('./fixtures/faculties');
+const majors = require('./fixtures/majors');
+const classes = require('./fixtures/classes');
+const students = require('./fixtures/students');
+const courses = require('./fixtures/courses');
+const grades = require('./fixtures/grades');
 
 function insertAll(db, sql, rows) {
   const stmt = db.prepare(sql);

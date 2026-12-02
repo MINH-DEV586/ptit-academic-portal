@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cổng thông tin sinh viên PTIT</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">PTIT</span><span>Cổng thông tin sinh viên</span></a>
+    <span class="top-label">Portal học vụ · Bản demo</span>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="workspace-nav" hidden>
+      <nav aria-label="Chức năng">
+        <p class="nav-label">SINH VIÊN</p>
+        <a href="#tra-cuu" aria-current="location">Tổng quan</a>
+        <a href="#ho-so">Hồ sơ &amp; kết quả học tập</a>
+        <a href="#hoc-phi">Học phí</a>
+        <a href="#dich-vu">Trạng thái dịch vụ</a>
+        <a href="#quan-tri" id="admin-link" hidden>Quản trị</a>
+      </nav>
+    </aside>
+    <main id="tra-cuu">
+      <section class="search card" id="login-section">`n        <p class="login-label">CỔNG SINH VIÊN</p>
+        <h1>Đăng nhập</h1>`n        <p>Sử dụng tài khoản demo của dự án để xem hồ sơ, bảng điểm và học phí.</p>
+        <form id="login">
+          <label for="account-id">Mã đăng nhập</label>
+          <input id="account-id" name="studentId" autocomplete="username" required>
+          <label for="account-password">Mật khẩu</label>
+          <input id="account-password" name="password" type="password" autocomplete="current-password" required>
+          <button type="submit">Đăng nhập</button>
+          <p id="login-status" class="error" role="status"></p>
+        </form>
+      </section>
+      <div id="dashboard" hidden>
+      <section class="welcome">
+        <div>
+          <h1>Tổng quan sinh viên</h1>
+          <p id="workspace-identity"></p>
+        </div>
+        <button id="logout" type="button">Đăng xuất</button>
+      </section>
+      <div class="quick-links" aria-label="Truy cập nhanh">
+        <a href="#ho-so"><strong>Kết quả học tập</strong><span id="quick-academic">Hồ sơ, GPA và bảng điểm</span></a>
+        <a href="#hoc-phi"><strong>Học phí</strong><span id="quick-finance">Công nợ và giao dịch</span></a>
+        <a href="#dich-vu"><strong>Trạng thái dịch vụ</strong><span id="quick-services">Kiểm tra kết nối</span></a>
+      </div>
+      <section class="search card" aria-labelledby="page-title">
+        <h2 id="page-title">Tra cứu sinh viên</h2>
+        <p>Nhập mã sinh viên để xem hồ sơ học tập và học phí theo kỳ.</p>
+        <form id="lookup" novalidate>
+          <label for="student-id">Mã sinh viên</label>
+          <div class="controls">
+            <input id="student-id" name="studentId" placeholder="VD: SV2022001" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="form-error">
+            <button type="submit">Tra cứu</button>
+          </div>
+          <p id="form-error" class="error" hidden></p>
+        </form>
+      </section>
+      <p id="lookup-status" class="lookup-status" role="status"></p>
+      <div class="overview" id="overview">
+        <section class="card panel" id="ho-so" aria-labelledby="academic-title">
+          <div class="panel-heading"><h2 id="academic-title">Hồ sơ &amp; học tập</h2></div>
+          <div id="academic"><p class="empty">Thông tin ngành, lớp, GPA và bảng điểm sẽ hiển thị sau khi tra cứu.</p></div>
+        </section>
+        <section class="card panel" id="hoc-phi" aria-labelledby="finance-title">
+          <div class="panel-heading"><h2 id="finance-title">Học phí</h2></div>
+          <div id="finance"><p class="empty">Số tiền đã đóng và còn phải đóng sẽ hiển thị theo học kỳ.</p></div>
+          <div id="payment-history"></div>
+        </section>
+      </div>
+      <section class="card panel extra" id="dich-vu">
+        <div class="panel-heading"><h2>Trạng thái dịch vụ</h2><button class="sample" id="refresh-status" type="button">Làm mới</button></div>
+        <div id="service-status" aria-live="polite"></div>
+      </section>
+      <section class="card panel extra" id="quan-tri" hidden>
+        <div class="panel-heading"><h2>Quản trị</h2></div>
+        <div id="admin-data"></div>
+        <form id="account-form" hidden>
+          <h3>Tạo tài khoản</h3>
+          <label for="new-account-id">Mã đăng nhập</label>
+          <input id="new-account-id" name="id" maxlength="32" required>
+          <label for="new-account-role">Vai trò</label>
+          <select id="new-account-role" name="role">
+            <option value="STUDENT">Sinh viên</option>
+            <option value="ACADEMIC_ADMIN">Quản trị học vụ</option>
+            <option value="FINANCE_ADMIN">Quản trị tài chính</option>
+            <option value="SYSTEM_ADMIN">Quản trị hệ thống</option>
+          </select>
+          <label for="new-account-password">Mật khẩu</label>
+          <input id="new-account-password" name="password" type="password" minlength="12" maxlength="72" autocomplete="new-password" required>
+          <button type="submit">Tạo tài khoản</button>
+        </form>
+        <form id="payment-form" hidden>
+          <h3>Ghi nhận thanh toán mô phỏng</h3>
+          <label for="payment-invoice">Mã hóa đơn</label>
+          <select id="payment-invoice" name="tuitionFeeId" required></select>
+          <label for="payment-amount">Số tiền (VND)</label>
+          <input id="payment-amount" name="amountPaid" type="number" min="1" step="1" required>
+          <label for="payment-ref">Mã giao dịch</label>
+          <input id="payment-ref" name="transactionRef" maxlength="100" required>
+          <button type="submit">Ghi nhận</button>
+        </form>
+        <p id="admin-status" role="status"></p>
+      </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

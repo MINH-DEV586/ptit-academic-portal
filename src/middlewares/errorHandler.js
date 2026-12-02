@@ -3,7 +3,7 @@ const { sendError } = require('../utils/response');
 const config = require('../config');
 
 function notFound(req, res) {
-  return sendError(res, 404, 'ROUTE_NOT_FOUND', `Không tìm thấy đường dẫn ${req.method} ${req.originalUrl}`);
+  return sendError(res, 404, 'ROUTE_NOT_FOUND', 'Không tìm thấy đường dẫn');
 }
 
 function errorHandler(err, req, res, next) {
@@ -27,7 +27,7 @@ function errorHandler(err, req, res, next) {
     return sendError(res, 409, 'RESOURCE_IN_USE', 'Dữ liệu đang được tham chiếu hoặc tham chiếu không tồn tại');
   }
 
-  if (!config.isTest) console.error(err);
+  if (!config.isTest) console.error(JSON.stringify({ timestamp: new Date().toISOString(), correlationId: req.correlationId, code: 'INTERNAL_ERROR' }));
   return sendError(res, 500, 'INTERNAL_ERROR', 'Lỗi hệ thống, vui lòng thử lại sau');
 }
 

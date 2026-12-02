@@ -1,0 +1,75 @@
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      AUTH_API_URL: http://auth:5003
+      ACADEMIC_API_URL: http://academic:5001
+      FINANCE_API_URL: http://finance:5002
+      PORTAL_API_URL: http://portal:5000
+      FRONTEND_URL: http://frontend:5004
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080}
+      GATEWAY_TIMEOUT_MS: ${GATEWAY_TIMEOUT_MS:-5000}
+    ports: ["8080:8080"]
+    networks: [edge, application]
+    depends_on: [auth, academic, finance, portal, frontend]
+    restart: unless-stopped
+  auth:
+    build:
+      context: .
+      dockerfile: auth-service/Dockerfile
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      AUTH_ACCOUNTS_JSON: ${AUTH_ACCOUNTS_JSON:-}
+      PORTAL_ACCOUNTS_JSON: ${PORTAL_ACCOUNTS_JSON:-}
+      AUTH_DB_PATH: /app/data/auth.db
+    volumes: [auth-data:/app/data]
+    networks: [application]
+    restart: unless-stopped
+  academic:
+    build: .
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      DB_PATH: /app/data/academic.db
+    volumes: [academic-data:/app/data]
+    networks: [application]
+    restart: unless-stopped
+  finance:
+    build:
+      context: .
+      dockerfile: finance-api/Dockerfile
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      FINANCE_DB_PATH: /app/data/finance.db
+    volumes: [finance-data:/app/data]
+    networks: [application]
+    restart: unless-stopped
+  portal:
+    build:
+      context: .
+      dockerfile: portal/Dockerfile
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      ACADEMIC_API_URL: http://academic:5001
+      FINANCE_API_URL: http://finance:5002
+      UPSTREAM_TIMEOUT_MS: ${UPSTREAM_TIMEOUT_MS:-3000}
+      CIRCUIT_COOLDOWN_MS: ${CIRCUIT_COOLDOWN_MS:-5000}
+    networks: [application]
+    depends_on: [academic, finance]
+    restart: unless-stopped
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    networks: [application]
+    restart: unless-stopped
+networks:
+  edge:
+  application:
+    internal: true
+volumes:
+  auth-data:
+  academic-data:
+  finance-data:

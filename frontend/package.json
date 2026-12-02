@@ -1,0 +1,15 @@
+{
+  "name": "ptit-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test ../test/integration/frontend.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

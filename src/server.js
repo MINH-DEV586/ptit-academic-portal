@@ -3,6 +3,7 @@ const { initDb, closeDb } = require('./database');
 const { ensureSeeded } = require('./database/seed');
 const { createApp } = require('./app');
 
+require('../platform/access').signingKey();
 initDb(config.dbPath);
 if (ensureSeeded()) console.log('Đã nạp dữ liệu mẫu.');
 

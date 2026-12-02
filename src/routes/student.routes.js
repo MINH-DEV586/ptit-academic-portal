@@ -14,9 +14,9 @@ router.put('/:studentId', requireStudentId, validateBody(updateSchema), student.
 router.patch('/:studentId', requireStudentId, validateBody(updateSchema, { partial: true }), student.update);
 router.delete('/:studentId', student.remove);
 
-router.get('/:studentId/academic', student.academic);
+router.get(['/:studentId/academic', '/:studentId/summary'], student.academic);
 
-router.get('/:studentId/grades', grade.list);
+router.get(['/:studentId/grades', '/:studentId/results'], grade.list);
 router.post('/:studentId/grades', requireStudentId, validateBody(gradeSchema), grade.create);
 router.put(
   '/:studentId/grades/:gradeId',
